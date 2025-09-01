@@ -1,14 +1,20 @@
 class SocketMessageReqModel {
-  final String msg;
+  final String? chatBoxId;
+  final String message;
   final int timestamp;
+  final String messageType;
 
   SocketMessageReqModel({
-    required this.msg,
+    this.chatBoxId,
+    required this.message,
     required this.timestamp,
+    required this.messageType,
   });
 
   Map<String, dynamic> toJson() => {
-    "msg": msg,
+    if (chatBoxId != null) "chatBoxId": chatBoxId,
+    "message": message,
     "timestamp": timestamp,
+    "messageType": messageType,
   };
 }
